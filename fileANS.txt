@@ -9,7 +9,7 @@ Parent Process: The original process.
 Child Process: The new process created by fork().
 pid ==0 means :	The current process is the Child.
 pid > 0 (+) means : 	The current process is the child.
-pid < 0 (-) means ::	The current process is the Parent 
+pid < 0 (-) means :	failed
 getpid(): Returns the PID of the current process.
 getppid(): Returns the PID of the parent process.
 
