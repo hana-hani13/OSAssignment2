@@ -6,7 +6,7 @@ CC = gcc
 ex5:
 	$(CC) file1.c file2.c -o output_program
 ex6:
-	$(CC) simple_prog.c -o somple_prog
+	$(CC) simple_prog.c -o simple_prog
 
 run: all
 	./process_creation
