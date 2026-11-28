@@ -2,4 +2,83 @@ the job of the Linker : compiling and linking multiple C source files into one e
 
  the job of the Loader : responsible for loading an executable program into main memory so that it can be executed by the OS , loads the required shared libraries , inspecting dynamically linked shared libraries using ldd. 
 
- 
+ 1-Exercise 1 :
+Process Creation: Creating a parent_PID and child_PID process using the fork() system call
+Each process has a unique identification number called a PID (Process ID).
+Parent Process: The original process.
+Child Process: The new process created by fork().
+pid ==0 means :	The current process is the Child.
+pid > 0 (+) means : 	The current process is the child.
+pid < 0 (-) means ::	The current process is the Parent 
+getpid(): Returns the PID of the current process.
+getppid(): Returns the PID of the parent process.
+
+2-Exercise 2:
+Starting Processes in the Background : using the & operator 
+List the running background processes using: jobs
+sleep: A Linux command that pauses execution for a specified time.
+300: The number of seconds.
+&: Runs the command in the background.
+output :
+[1]: Job number.
+Running: Current job status.
+sleep 300: The executed command
+
+3-Exercise 3:
+Process Termination: identifying and terminating processes using ps and kill.
+1-Find the Process ID (PID) of the sleep process: ps aux | grep sleep and The pipe operator (|) is used to pass the output of ps aux to grep
+2-Stop the process using kill:
+3-Verify that the process is no longer running
+
+4-Exercise 4:
+Process Control:Suspending and resuming processes using kill -STOP and kill -CONT
+- Terminate: Completely end a process with kill  <PID>
+- Suspend: Temporarily stop a process with kill -STOP <PID>
+- Resume: Continue a suspended process with kill -CONT <PID>
+
+5-Exercise 5:
+Role of the Linker: compiling and linking multiple C source files into one executable program
+int main(): The main entry point of the C program.
+hello();: Calls the function defined in file1.c.
+return 0;: Indicates successful program termination
+ Compile and Link the Files
+gcc file1.c file2.c -o output_program
+gcc: GNU Compiler Collection driver.
+file1.c: First source file.
+file2.c: Second source file.
+-o: Specifies the output filename.
+output_program: The name of the final executable.
+the main() function in file2.c calls the hello() function defined in file1.c
+
+6-Exercise 6:
+Role of the Loader: inspecting dynamically linked shared libraries using ldd.
+If we modify the message in file1.c : printf("Hello from modified file1!\n")
+we will compile and link the files again
+The Loader is responsible for preparing an executable program for execution.
+ldd: Displays the shared-library dependencies of an executable.
+simple_program: The executable file we want to inspect
+
+libc.so.6 :	Provides standard C functions such as printf().
+ld-linux-x86-64.so.2 :	Dynamic linker/loader responsible for loading shared libraries.
+linux-vdso.so.1	: Provides certain kernel services to user-space programs.
+
+Makefile : is a file that automates the process of compiling and running programs.
+instead of typing the GCC command for every C program manually, we write the commands once inside it.
+CC = gcc means Define the compiler whenever we write $(CC), Make replaces it with gcc.
+all is a target , ex1, ex5, and ex6 are its dependencies.
+This means that when we execute make, it will build all three targets.
+ex1:
+	$(CC) Exercise1.c -o process_creation
+means : This target compiles Exercise1.c.
+
+run: all
+	./process_creation
+	./output_program
+	./simple_prog
+ run is a target.
+all is its dependency.
+This means Make will first build all three programs.
+Then it executes the three programs one after another.
+The ./ means that we want to execute a file from the current directory.
+the clean 
+This target removes the executable files created during compilation.
