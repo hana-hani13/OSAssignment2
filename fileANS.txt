@@ -2,7 +2,4 @@ the job of the Linker : compiling and linking multiple C source files into one e
 
  the job of the Loader : responsible for loading an executable program into main memory so that it can be executed by the OS , loads the required shared libraries , inspecting dynamically linked shared libraries using ldd. 
 
- Screenshots
- 1- Exercise1 : Using fork() in C 
- 
  
